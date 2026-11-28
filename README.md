@@ -7,4 +7,5 @@ A web-based QR code generator built using python, HTML and CSS. Enter text or a 
 
 ## how to run: 
 Install dependencies: pip install qrcode pillow
+
 run: python app.py
