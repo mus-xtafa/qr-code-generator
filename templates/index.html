@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR Code Generator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <h1>QR Code Generator</h1>
+
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form method="post">
+      <label for="url">Website URL</label>
+      <input type="text" id="url" name="url"
+             placeholder="https://example.com" value="{{ url }}" required>
+
+      <label for="name">File name (optional)</label>
+      <input type="text" id="name" name="name"
+             placeholder="my-qr" value="{{ name }}">
+
+      <button type="submit">Generate</button>
+    </form>
+
+    {% if qr_b64 %}
+      <div class="result">
+        <img src="data:image/png;base64,{{ qr_b64 }}" alt="QR code">
+        <a class="download" href="data:image/png;base64,{{ qr_b64 }}"
+           download="{{ filename }}">Download {{ filename }}</a>
+      </div>
+    {% endif %}
+  </main>
+</body>
+</html>
